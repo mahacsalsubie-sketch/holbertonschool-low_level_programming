@@ -76,3 +76,13 @@ The initial AI memory map was incomplete because it did not explicitly distingui
 The marker remains alive during its recursive walk_stack call, while local_int and local_buf cease to exist when dump_frame returns.
 
 The source code and runtime output confirm this distinction. Reusing a stack address does not extend a variable's lifetime.
+
+## Heap Ownership and Lifetime
+
+The caller owns the memory returned by person_new.
+Each allocated name must be freed before its Person structure.
+In the aliasing example, a and b share one allocation.
+The allocation must be freed exactly once.
+Both pointers become invalid after free(a).
+
+Valgrind confirms the observed errors, but zero reported errors do not guarantee that a program is free of bugs.
