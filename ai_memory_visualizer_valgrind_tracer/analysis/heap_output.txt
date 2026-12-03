@@ -1,0 +1,27 @@
+==520== Memcheck, a memory error detector
+==520== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==520== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==520== Command: ./heap_example
+==520== 
+heap_example: allocations and a deliberate leak
+  alice=0x4a8d080 name=0x4a8d0d0 age=30
+  bob=0x4a8d120 name=0x4a8d170 age=41
+==520== 
+==520== HEAP SUMMARY:
+==520==     in use at exit: 6 bytes in 1 blocks
+==520==   total heap usage: 5 allocs, 4 frees, 4,138 bytes allocated
+==520== 
+==520== 6 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==520==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==520==    by 0x109211: person_new (heap_example.c:21)
+==520==    by 0x1092FA: main (heap_example.c:51)
+==520== 
+==520== LEAK SUMMARY:
+==520==    definitely lost: 6 bytes in 1 blocks
+==520==    indirectly lost: 0 bytes in 0 blocks
+==520==      possibly lost: 0 bytes in 0 blocks
+==520==    still reachable: 0 bytes in 0 blocks
+==520==         suppressed: 0 bytes in 0 blocks
+==520== 
+==520== For lists of detected and suppressed errors, rerun with: -s
+==520== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
