@@ -8,7 +8,7 @@
  *
  * Return: Natural square root or -1.
  */
-static int find_root(int n, int low, int high)
+int find_root(int n, int low, int high)
 {
 	int mid;
 	long square;
